@@ -1,3 +1,6 @@
+lingtypology 1.1.28
+- update `phoible.feature()`, since they changed the `.csv` to `.zip` and changed its content little bit. #94 thx to @dnlalksv
+
 lingtypology 1.1.27
 - update Glottolog to v. 5.4
 - remove the `abvd` dataset and the `abvd.feature()` function, since their server is down, see <https://abvd.clld.org/> for the data via web-interface and <https://github.com/lexibank/abvd> for the raw data

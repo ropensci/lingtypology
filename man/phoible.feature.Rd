@@ -7,7 +7,7 @@
 phoible.feature(source = "all", na.rm = TRUE)
 }
 \arguments{
-\item{source}{A character vector that define with a source names from PHOIBLE (possible values: "all", "aa", "gm", "ph", "ra", "saphon", "spa", "upsid").}
+\item{source}{A character vector that define with a source names from PHOIBLE (possible values: "all", "aa", "ea", "er", "ph", "ra", "saphon", "spa", "upsid").}
 
 \item{na.rm}{Logical. If TRUE function removes all languages not available in lingtypology database. By default is TRUE.}
 }

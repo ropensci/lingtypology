@@ -2,7 +2,7 @@
 #'
 #' This function downloads data from PHOIBLE (\url{https://phoible.org/}) and changes language names to the names from lingtypology database. You need the internet connection.
 #'
-#' @param source A character vector that define with a source names from PHOIBLE (possible values: "all", "aa", "gm", "ph", "ra", "saphon", "spa", "upsid").
+#' @param source A character vector that define with a source names from PHOIBLE (possible values: "all", "aa", "ea", "er", "ph", "ra", "saphon", "spa", "upsid").
 #' @param na.rm Logical. If TRUE function removes all languages not available in lingtypology database. By default is TRUE.
 #' @seealso \code{\link{afbo.feature}}, \code{\link{autotyp.feature}}, \code{\link{bivaltyp.feature}}, \code{\link{eurasianphonology.feature}}, \code{\link{oto_mangueanIC.feature}}, \code{\link{sails.feature}}, \code{\link{soundcomparisons.feature}}, \code{\link{uralex.feature}}, \code{\link{valpal.feature}}, \code{\link{vanuatu.feature}}, \code{\link{wals.feature}}
 #' @examples
@@ -30,12 +30,21 @@ A BibTeX entry for LaTeX users is
  year      = {2014}
 }")
     source <- match.arg(tolower(source),
-                        c("all", "aa", "gm", "ph", "ra", "saphon", "spa", "upsid"),
+                        c("all", "aa", "ea", "er", "ph", "ra", "saphon", "spa", "upsid"),
                         several.ok = TRUE)
+    
+    url <- "https://raw.githubusercontent.com/phoible/dev/master/data/phoible.csv.zip"
+    zip_file <- tempfile(fileext = ".zip")
+    extract_dir <- tempfile()
+    
+    dir.create(extract_dir)
+    download.file(url, zip_file, mode = "wb")
+    file <- unzip(zip_file, exdir = extract_dir)
+    
+    
+    
     final_df <-
-      utils::read.csv(
-        "https://raw.githubusercontent.com/phoible/dev/master/data/phoible.csv",
-        stringsAsFactors = FALSE)
+      utils::read.csv(file, stringsAsFactors = FALSE)
     ifelse(source == "all",
            final_df <- final_df,
            final_df <- final_df[final_df$Source %in% source, ])
