@@ -11,6 +11,8 @@
 #' @export
 #'
 #' @importFrom utils read.csv
+#' @importFrom utils download.file
+#' @importFrom utils unzip
 #'
 
 phoible.feature <-
@@ -38,13 +40,10 @@ A BibTeX entry for LaTeX users is
     extract_dir <- tempfile()
     
     dir.create(extract_dir)
-    download.file(url, zip_file, mode = "wb")
-    file <- unzip(zip_file, exdir = extract_dir)
+    utils::download.file(url, zip_file, mode = "wb")
+    file <- utils::unzip(zip_file, exdir = extract_dir)
     
-    
-    
-    final_df <-
-      utils::read.csv(file, stringsAsFactors = FALSE)
+    final_df <- utils::read.csv(file, stringsAsFactors = FALSE)
     ifelse(source == "all",
            final_df <- final_df,
            final_df <- final_df[final_df$Source %in% source, ])
